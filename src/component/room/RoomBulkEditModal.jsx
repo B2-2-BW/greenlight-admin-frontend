@@ -202,11 +202,6 @@ export default function RoomBulkEditModal({ rooms, onClose, onSaved }) {
                           </ToggleButton>
                         </ToggleButtonGroup>
                       </div>
-                      {stopsEntry && enabled !== 'DISABLED' && (
-                        <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">
-                          활성 대기열의 최대 수용 인원이나 초당 유입량을 0으로 설정하면 고객 진입이 멈춥니다.
-                        </p>
-                      )}
                     </div>
                     <SelectedRoomPreview rooms={rooms} updates={updates} />
                   </div>
