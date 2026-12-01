@@ -110,9 +110,6 @@ const QuickSetting = ({ room }) => {
     errors[key] ? draft[key] !== String(originalValues[key]) : parsedValues[key] !== originalValues[key]
   );
   const changedFields = settingFields.filter(({ key }) => !errors[key] && parsedValues[key] !== originalValues[key]);
-  const hasZeroValue = settingFields.some(
-    ({ key }) => !errors[key] && parsedValues[key] === 0 && parsedValues[key] !== originalValues[key]
-  );
 
   const handleSettingChangeSubmit = async () => {
     if (!room?.roomId) {
@@ -218,12 +215,6 @@ const QuickSetting = ({ room }) => {
             </p>
           ))}
         </div>
-      )}
-
-      {hasZeroValue && (
-        <p className="rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-700">
-          0으로 설정하면 해당 대기열의 사용자 진입이 제한됩니다.
-        </p>
       )}
     </>
   );

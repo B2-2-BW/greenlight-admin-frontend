@@ -111,7 +111,6 @@ export default function RoomBulkEditModal({ rooms, onClose, onSaved }) {
   const isTrafficInvalid = hasTraffic && trafficValue === null;
   const canSave =
     rooms.length > 0 && (hasCapacity || hasTraffic || enabled !== 'KEEP') && !isCapacityInvalid && !isTrafficInvalid;
-  const stopsEntry = capacityValue === 0 || trafficValue === 0;
   const updates = {
     ...(capacityValue !== null && { capacity: capacityValue }),
     ...(trafficValue !== null && { maxTrafficPerSecond: trafficValue }),
