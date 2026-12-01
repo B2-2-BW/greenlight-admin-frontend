@@ -22,7 +22,7 @@ const getColorFromRoomCapacityRate = (rate) => {
 
 const statusColorMap = {
   진입불가: { labelColor: '#FFFFFF', color: '#D4D4D8', backgroundColor: '#D4D4D8', heroUi: 'default' },
-  바로입장: { labelColor: '#FFFFFF', color: '#089345', backgroundColor: '#089345', heroUi: 'success' },
+  즉시: { labelColor: '#FFFFFF', color: '#089345', backgroundColor: '#089345', heroUi: 'success' },
   폭주: { labelColor: '#FFFFFF', color: '#ea0052', backgroundColor: '#ea0052', heroUi: 'danger' },
   혼잡: { labelColor: '#000000', color: '#ec7d00', backgroundColor: '#F5A524', heroUi: 'warning' },
   원활: { labelColor: '#FFFFFF', color: '#20814C', backgroundColor: '#20814C', heroUi: 'accent' },
@@ -123,7 +123,14 @@ function PipeCardBody({ isInactive, children }) {
  * @param {Object} data - 데이터 객체
  * @param {ReactNode} children - { inflow, wave, outflow } 슬롯
  */
-export default function PipeCard({ mode = 'compact', room, trafficData, emitSignal, dragHandle, isMetricsReconnecting }) {
+export default function PipeCard({
+  mode = 'compact',
+  room,
+  trafficData,
+  emitSignal,
+  dragHandle,
+  isMetricsReconnecting,
+}) {
   const navigate = useNavigate();
   const isMain = mode === 'main';
   const isInactive = !isMain && room?.enabled === false;
@@ -138,9 +145,10 @@ export default function PipeCard({ mode = 'compact', room, trafficData, emitSign
   exitedCount.quantity *= 2;
   exitedCount.duration /= 2;
 
-  const roomCapacityRate = Number.isFinite(trafficData?.totalActive) && room.capacity > 0
-    ? trafficData.totalActive / room.capacity
-    : undefined;
+  const roomCapacityRate =
+    Number.isFinite(trafficData?.totalActive) && room.capacity > 0
+      ? trafficData.totalActive / room.capacity
+      : undefined;
 
   const queueStatus = getWaitingQueueStatus(trafficData?.estimatedWaitTime);
   const waveColor = getColorFromRoomCapacityRate(roomCapacityRate);
@@ -173,7 +181,9 @@ export default function PipeCard({ mode = 'compact', room, trafficData, emitSign
 
               {/* 2. 상태 칩 영역 (shrink-0으로 공간 찌그러짐 방지) */}
               {!isInactive && (
-                <div className={`shrink-0 whitespace-nowrap rounded-full ${queueStatus === '폭주' ? 'glow-pulse' : ''}`}>
+                <div
+                  className={`shrink-0 whitespace-nowrap rounded-full ${queueStatus === '폭주' ? 'glow-pulse' : ''}`}
+                >
                   {queueStatus !== '-' && getQueueStatusChip(queueStatus)}
                 </div>
               )}
