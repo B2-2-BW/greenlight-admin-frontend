@@ -24,7 +24,7 @@ RUN sed -i '1i load_module modules/ngx_http_headers_more_filter_module.so;' /etc
 # 기본 html(index.html, 50x.html 등) 제거 후 빌드 결과물 복사
 RUN rm -rf /usr/share/nginx/html/*
 COPY dist/ /usr/share/nginx/html
-COPY nginx-error.html /usr/share/nginx/html/nginx-error
+COPY nginx-error.html /usr/share/nginx/html/nginx-error.html
 
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
